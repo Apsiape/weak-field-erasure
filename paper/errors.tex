@@ -1,0 +1,67 @@
+\section{Correlated errors keep the undecidable set}\label{sec:errors}
+
+Normalization of single-site transition probabilities is not the only way to tie the free energies of the histories that carry the readout. Identify $\Sigma$ with the cyclic group $\Z_q$, $q=|\Sigma|$, by a fixed bijection, and let $\Xi=\Z_q^{\Z^5}$. The \emph{error field} of $\omega\in\Sigma^{\Z^5}$ is
+\[
+ E(\omega)(v,t)=\omega(v,t)-S(\omega_{t-1})(v),
+\]
+which is nonzero exactly where the history does not follow the rule. The map $E:\Sigma^{\Z^5}\to\Xi$ commutes with translations, and $E(\omega)(x)$ depends on $\omega$ at $x$ and its parents. For a log weight $\psi$ on $\Xi$ we write $P_\Xi$, $\Eq_\Xi$ for pressure and equilibria on $\Xi$; the log weight $\psi\circ E$ charges a history the log weight of its error field. With $\psi(e)=\log\varpi(e(0))$ for a positive probability vector $\varpi$ on $\Z_q$, $\psi\circ E=\ell_K$ for the PCA $K(y\mid\zeta)=\varpi(y-S(\zeta))$, which follows $S$ and then adds an independent error of law $\varpi$.
+
+\subsection{The error field preserves free energy}
+
+\begin{lemma}[Lifting]\label{lem:lift}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $h(\mu)=h(E_*\mu)$ for every $\mu\in\Mt$.
+\item Let $(e,G)$ be a random element of $\Xi\times\{0,1\}^{\Z^5}$ with translation-invariant law, and let $\xi\in\Sigma^{\Z^4}$ be invariant under the in-plane translations. Let $X_0=\xi$ and $X_t=S(X_{t-1})+e_t$ for $t\ge1$, where $e_t$ is the row of $e$ at time $t$, and $X_t=\xi$ for $t<0$. Let $\nu_T$ be the average, over $t\in\{1,\ldots,T\}$ and transverse translations $c'\in\{0,\ldots,T-1\}^2$, of the laws of the triple $(X,e,G)$ translated by $(0;c',t)$. Every weak limit $\nu$ of a subsequence of $(\nu_T)$ is translation invariant, its last two components have the law of $(e,G)$, and $\nu$-almost surely $E(X)=e$.
+\item $P(\psi\circ E)=P_\Xi(\psi)$ and $\Eq(\psi\circ E)=\{\mu\in\Mt:E_*\mu\in\Eq_\Xi(\psi)\}$ for every local $\psi$ on $\Xi$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $S(\eta)(v)$ depend on $\eta$ only on $v+\{-r,\ldots,r\}^4$, let $\Delta_m=\{0,\ldots,m-1\}^5$ and let $B_m$ be the set of sites outside $\Delta_m$ at times $-1,\ldots,m-2$ within distance $r$ of the spatial box $\{0,\ldots,m-1\}^4$, so $|B_m|\le(m+2r)^4(m+1)-m^5=O(m^4)$. Solving $\omega_t=S(\omega_{t-1})+E(\omega)_t$ row by row for $t=0,\ldots,m-1$ shows that $\omega|_{\Delta_m}$ is a function of $E(\omega)|_{\Delta_m}$ and $\omega|_{B_m}$; and $E(\omega)|_{\Delta_m}$ is a function of $\omega|_{\Delta_m\cup B_m}$. Hence the Shannon entropies of $\omega|_{\Delta_m}$ and $E(\omega)|_{\Delta_m}$ differ by at most $|B_m|\log q=o(m^5)$.
+
+(b) The law of $(X,e,G)$ is invariant under in-plane translations, because $\xi$ is and $S$ commutes with translations. A unit translation in time or in a transverse direction changes $\nu_T$ by a signed measure of total mass at most $2/T$, so $\nu$ is translation invariant, as in \cite[Lemma~6.3]{dmrobust}; the last two components of each translated triple have the law of $(e,G)$. For a site $x=(v,s)$, the triple translated by $(0;c',t)$ satisfies $E(X)(x)=e(x)$ whenever $s+t\ge1$, which fails for at most $|s|+1$ values of $t$; so $\nu_T(E(X)(x)\ne e(x))\le(|s|+1)/T$, and this event of finitely many sites has $\nu$-probability $0$.
+
+(c) By (a), $h(\mu)+\mu(\psi\circ E)=h(E_*\mu)+E_*\mu(\psi)\le P_\Xi(\psi)$, with equality if and only if $E_*\mu\in\Eq_\Xi(\psi)$. Every translation-invariant law $\kappa$ on $\Xi$ is $E_*\mu$ for some $\mu\in\Mt$: apply (b) with $e\sim\kappa$, any $G$ and $\xi$ constant, and take the first marginal of $\nu$. So the maximum in \eqref{eq:vp} for $\psi\circ E$ is $P_\Xi(\psi)$, attained exactly on the lifts of $\Eq_\Xi(\psi)$.
+\end{proof}
+
+Part~(a) is a special case of the entropy-preserving factor theorem of Kari and Taati \cite{karitaati}. Part~(c) says that the free energy of a history depends only on the law of its error field: all histories with the same error law are tied. For $\psi=\log\varpi(e(0))$ the only equilibrium on $\Xi$ is the product law $\varpi^{\otimes\Z^5}$, so by~(c) and Lemma~\ref{lem:history} the stationary histories of $K(y\mid\zeta)=\varpi(y-S(\zeta))$ are exactly the translation-invariant measures whose error field has independent values of law $\varpi$.
+
+\subsection{Errors dominated by independent faults}
+
+From now on $\varpi$ is a positive probability vector on $\Z_q$, $I\subset\Z^5$ is finite, $\upsilon:\Z_q^I\to\R$, and
+\[
+ \psi(e)=\log\varpi(e(0))+\upsilon\bigl(e|_I\bigr),\qquad \Theta_\psi=e^{|I|\osc\upsilon}\,\frac{1-\varpi(0)}{\varpi(0)}\ \le\ \frac{\eps_0}{1-\eps_0}.
+\]
+
+\begin{lemma}[Domination]\label{lem:dom}
+Let $\kappa\in\Eq_\Xi(\psi)$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every finite $Q\subset\Z^5$ and $k\ge0$, $\kappa\bigl(|\{x\in Q:e(x)\ne0\}|\ge k\bigr)\le\Prob\bigl(\mathrm{Bin}(|Q|,\eps_0)\ge k\bigr)$.
+\item There is a random pair $(e,G)$ with translation-invariant law, $e\sim\kappa$, $G$ a field of independent Bernoulli variables of parameter $\eps_0$, and $e(x)\ne0\Rightarrow G(x)=1$ for all $x$ almost surely.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+$\kappa$ is a Gibbs measure of $\psi$. Given the configuration off a site $x$, the odds of a value $a\ne0$ at $x$ against the value $0$ are $\varpi(a)/\varpi(0)$ times the exponential of the change of the $|I|$ translates of $\upsilon$ that contain $x$, so at most $e^{|I|\osc\upsilon}\varpi(a)/\varpi(0)$. Summing over $a\ne0$, the conditional probability that $e(x)\ne0$ is at most $\Theta_\psi/(1+\Theta_\psi)\le\eps_0$, and so is its conditional probability given the values at any set of other sites. Order a finite set $\{x_1,\ldots,x_m\}$, let $U_1,\ldots,U_m,U'_1,\ldots,U'_m$ be independent and uniform on $[0,1)$, and sample $e(x_j)\ne0$ if and only if $U_j$ is less than its conditional probability given $e(x_1),\ldots,e(x_{j-1})$, choosing the nonzero value with $U'_j$; put $G(x_j)=\one\{U_j<\eps_0\}$. This couples the restriction of $\kappa$ with independent Bernoulli flags so that every nonzero value carries a flag, which gives (a). Doing this on growing boxes and taking a weak limit, then averaging over translations in growing boxes and taking a weak limit, gives (b): both marginals are translation invariant and so are preserved, and the domination is a closed condition.
+\end{proof}
+
+\begin{lemma}[The halting bound for space-time measures]\label{lem:halting-st}
+Let $\mu\in\Mt$ be such that, $\mu$-almost surely, every plane $\Z^2\times\{c\}\times\{t\}$ has a symbol of frequency at least $1-\gamma$, and such that the law of $E(\omega)$ under $\mu$ satisfies the bound of Lemma~\ref{lem:dom}(a) for finite sets $Q$ in one plane. Then $\mu(R_n)\le\frac18+2\gamma$ for every $n\in\cH$.
+\end{lemma}
+
+\begin{proof}
+This is \cite[Proposition~5.1]{dmrobust} with the rows $\omega_t$ of $\omega\sim\mu$ in place of the Markov chain $\eta_t$. Its proof uses the kernel at one point only, in \cite[Lemma~5.2]{dmrobust}: for fixed $t$ and $c$, the set $\Psi$ of $p$ with $\omega_{t+1}(p;c)\ne S(\omega_t)(p;c)$, that is with $E(\omega)(p;c,t+1)\ne0$, has upper density at most $\eps_0$ along the squares $Q_L$ almost surely. Here Hoeffding's inequality for the binomial law gives $\mu(|\Psi\cap Q_L|\ge(\eps_0+\varkappa)|Q_L|)\le\exp(-2\varkappa^2|Q_L|)$ for every $\varkappa>0$, and the Borel--Cantelli lemma gives the same conclusion. The rest of the proof uses that consecutive rows have a joint law invariant under time translation, which holds for $\mu\in\Mt$, and $\eps_0+3|W|\gamma<\frac12$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:D}}
+
+Let $L=\psi\circ E$ with $\Theta_\psi\le\eps_0/(1-\eps_0)$.
+
+\emph{Halting programs.} Let $\mu\in\cA_\gamma(L)$. By Lemma~\ref{lem:lift}(c), $E_*\mu\in\Eq_\Xi(\psi)$, so Lemma~\ref{lem:dom}(a) and Lemma~\ref{lem:halting-st} give $\mu(R_n)\le\frac18+2\gamma<\frac14$ for $n\in\cH$.
+
+\emph{Programs that never halt, and the comparison histories.} Let $\kappa\in\Eq_\Xi(\psi)$ and let $(e,G)$ be as in Lemma~\ref{lem:dom}(b). Let $n\in\cN$ and $x\in X$ display $s_n$, and apply Lemma~\ref{lem:lift}(b) with $\xi=\hat x$, the plane-constant lift. Where $G_{t+1}(v)=0$ we have $e_{t+1}(v)=0$, so $X_{t+1}(v)=S(X_t)(v)$; hence the domination lemma \cite[Lemma~6.2]{dmrobust} holds with the fault candidates $F_t=\{G_t=1\}$, which are independent with probability $\eps_0$ at every site, and the stationary envelope of \cite[Section~6]{dmrobust}, a function of $G$, dominates the set where $X_t$ differs from $\hat x$, with one-site probability at most $\rho$. Adding the envelope as a fourth component in Lemma~\ref{lem:lift}(b), the arguments of \cite[Lemma~6.3 and Proposition~6.1]{dmrobust} apply verbatim to the limit $\nu$: its first marginal $\mu$ is plane-ordered with tolerance $\gamma$ at every time and $\mu(R_n)\ge\frac12-2\rho>\frac38$. Since $E_*\mu=\kappa$, $\mu\in\Eq(L)$ by Lemma~\ref{lem:lift}(c), so $\mu\in\cA_\gamma(L)$ and $n\in\Lang(L)$. Thus $\Lang(L)=\cN$. Starting instead from the lifts of tilings displaying $\sa$ or $\sbb$ everywhere, or from the configuration $\eta^\dead$, the same construction gives equilibria $\lambda_\sa,\lambda_\sbb,\lambda_\dead$ of $L$ as in Lemma~\ref{lem:comparison}, so Theorem~\ref{thm:chem} applies to $f=L$; with $\mathbf v=(u,0,0)$ this is the conclusion of Theorem~\ref{thm:A} for $L$.
+
+\emph{An equilibrium that no PCA produces.} Let $I=\{0,\be_3\}$, with $\be_3$ now the unit vector of $\Z^5$ along $z$, and $\upsilon(e)=J\,\one\{e(0)=0\}\one\{e(\be_3)=0\}$ with $J\ne0$; for $(1-\varpi(0))/\varpi(0)<\eps_0/(1-\eps_0)$ and $|J|$ small the condition on $\Theta_\psi$ holds. The interaction $\psi$ couples only neighbours along the lines parallel to $\be_3$. Let $M(a,b)=\varpi(a)e^{J\one\{a=b=0\}}$, a positive matrix with Perron eigenvalue $\lambda$ and positive eigenvector $\phi$, and let $\kappa_1$ be the stationary Markov chain on $\Z_q^\Z$ with transition matrix $M(a,b)\phi(b)/(\lambda\phi(a))$. Its conditional law on a segment given the values outside is proportional to the product of the entries of $M$ along the segment and its two boundary bonds, so $\kappa_1$ is a Gibbs measure of the one-dimensional interaction \cite[Chapter~3]{georgii}, and the product $\kappa$ of copies of $\kappa_1$ over all lines parallel to $\be_3$ is a translation-invariant Gibbs measure of $\psi$, an element of $\Eq_\Xi(\psi)$. The matrix $M$ is $\mathrm{diag}(\varpi)$ times the all-ones matrix plus $\varpi(0)(e^J-1)$ at the entry $(0,0)$; it has rank $2$, and so has the transition matrix. So the values of $\kappa_1$ at two neighbouring sites are not independent, since independence would make all rows of the transition matrix equal.
+
+Apply Lemma~\ref{lem:lift}(b) with $e\sim\kappa$, $G\equiv0$ and $\xi=\eta^\dead$, and let $\mu$ be the first marginal of the limit; $\mu\in\Eq(L)$. Under $\kappa$ the rows $e_t$ are independent, so in each translated triple the error row at time $0$ is independent of the rows of $X$ before time $0$, with the same law in every term of $\nu_T$; this independence passes to averages and to the weak limit. So, under $\mu$, given the rows before time $0$, the pair $(\omega(0),\omega(\be_3))$ is a fixed translate of a pair with the law of two neighbouring values of $\kappa_1$, and the two symbols are not conditionally independent. Under a stationary history of any PCA they are, by the Markov property of the rows. So $\mu$ is the stationary history of no PCA, whatever its neighbourhood.
+\qed

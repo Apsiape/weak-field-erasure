@@ -1,0 +1,108 @@
+\section{Introduction}\label{sec:intro}
+
+\paragraph{The question.} Undecidable properties of lattice models are usually attached to exact couplings, and a standing objection is that they are fine-tuned: an arbitrarily small change of the interaction might remove them \cite{ccl,review}. In a companion paper \cite{dmrobust} we showed that noisy dynamics can avoid this. One deterministic cellular automaton $S$ on $\Z^4$, a vote in planes as in Toom's model \cite{toom80} followed by a tiling check, has the following property: for every probabilistic cellular automaton (PCA) $K$ that writes the symbol of $S$ with probability at least $1-\eps_0$, and in particular on an open ball of kernels with positive transition probabilities, the probability of seeing the letters $\sa$ and $\sbb$ at distance $4^n$ along one axis, with the supremum taken over the ordered stationary states, those in which one symbol dominates every voting plane, exceeds $\frac14$ exactly when program $n$ never halts. A positive-rate PCA is also an equilibrium system: its stationary histories are the translation-invariant Gibbs measures of a space-time interaction in one more dimension \cite{gklm,lms}. So the same undecidable set is carried by a relatively open set of interactions on $\Z^5$, those built from normalized transition probabilities.
+
+This paper asks: \emph{does the undecidable set survive every small change of the space-time interaction, rather than of the transition probabilities, and if not, what protects it where it does survive?}
+
+\paragraph{The answer.} It does not survive. An arbitrarily weak one-site field on the letter $\sa$, of either sign, together with any finite-range perturbation small compared with it, leaves no program accepted in any translation-invariant Gibbs measure (Theorem~\ref{thm:A}); so every normalized interaction of a kernel with error at most $\eps_0$ is the apex of two open cones on which the answer is no for every program. And no open ball in the space of all finite-range interactions, which contains interactions of every range, carries an undecidable threshold readout of two-site probabilities, for any material and whichever translation-invariant Gibbs measures are used to read it (Theorem~\ref{thm:B}). On the two families where we show that the set survives, an exact tie of free energies protects it. Because the transition probabilities of every parent configuration sum to one, every stationary history has exactly the same free energy, the minimum, by a mechanism that uses no map between histories (Theorem~\ref{thm:C}); the material has one such history for each program that never halts. Interactions that correlate update errors in space and time but charge every history the free energy of its error field give a second tie of this kind and keep the whole undecidable set (Theorem~\ref{thm:D}). A perturbation that breaks the tie selects: every equilibrium of the perturbed interaction must do at least as well, in the mean of the perturbation, as every stationary history (Lemma~\ref{lem:selection}). This mechanism is classical: Lebowitz, Maes and Speer observed for Toom's model that every Gibbs state of the space-time interaction has free energy zero, that perturbations keeping the model a noisy automaton stay on the surface of coexistence, and that a field lifts it \cite[Section~5.2]{lms}, after Bennett and Grinstein \cite{bg}. Mi\k{e}kisz and Taati, who stabilize aperiodic tilings in the Gibbs states of a four-dimensional lattice gas built from a Toom-stacked noisy automaton through the same space-time correspondence, conjecture that an arbitrarily small chemical potential eliminates its translation-invariant blank Gibbs measure, noting that such a potential breaks the correspondence with a noisy automaton \cite[Section~6]{miekisztaati}; this is the closest earlier statement of the mechanism for a material of this kind. What is new here is its consequence for an undecidable family: one comparison rejects all programs at once, and no open ball can do better. Tables whose rows have equal spectra, the chart of our earlier paper \cite{dmnoise}, are exactly those that stay normalized, up to a constant, at every temperature, and for one table with two row spectra the temperature itself acts as the field (Corollary~\ref{cor:temperature}).
+
+\paragraph{What it means, and its limits.} The robustness of \cite{dmrobust} is a property of the noisy dynamics. In the space of interactions it holds on special families of interactions that carry exact ties of free energy, and every neighbourhood of each normalized interaction of a kernel with error at most $\eps_0$ contains an open set where the undecidable set is replaced by the empty set. Equilibrium statistical mechanics has a familiar source of such ties, symmetry, and a symmetry ties only phases that are images of one another under it. Normalization ties arbitrarily many phases, whether or not any map relates them, at a codimension that does not grow with their number, and the material has infinitely many of them, one for each program that never halts. The limits are these. (i) Theorems~\ref{thm:A} and~\ref{thm:D} concern translation-invariant Gibbs measures; Gibbs measures that are not translation invariant are not controlled. (ii) Theorem~\ref{thm:B} uses that a ball of all finite-range interactions contains the fields conjugate to the readout events, whose range is unbounded; whether an open set of tables on one fixed finite stencil can carry an undecidable readout is open (Section~\ref{sec:discussion}). (iii) The readout of a general interaction is a definition that extends the one of \cite{dmrobust} (Definition~\ref{def:lang}); the negative answers of Theorem~\ref{thm:A} hold over all translation-invariant Gibbs measures and do not depend on it. (iv) The material is that of \cite{dmrobust}, an engineered rule on $\Z^4$ with a very large alphabet.
+
+\paragraph{The obvious objection.} A field lifting a coexistence is textbook physics: the two phases of the Ising model do not survive a magnetic field. Two things are different here. The argument uses no symmetry, the phases are infinitely many, one for each program that never halts, and the field must remove every one of them at once, at every strength and without knowing which programs halt; it does, through a comparison with a single stationary history. And the conclusion is exact and cannot be improved by choosing a different open ball: Theorem~\ref{thm:B} excludes every open ball of finite-range interactions, for every material and every choice of translation-invariant Gibbs measures.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.7]
+\begin{scope}
+ \draw[->] (-0.3,0.7) -- (-0.3,3.7) node[above] {\scriptsize free energy};
+ \draw[dashed,gray] (-0.3,2.6) -- (5.9,2.6);
+ \foreach \x/\l in {0.4/{\lambda_\sa},1.5/{\nu_{n_1}},2.6/{\nu_{n_2}},4.3/{\lambda_\sbb},5.4/{\lambda_\dead}} {\fill (\x,2.6) circle (2.5pt); \node[below] at (\x,2.45) {\scriptsize $\l$};}
+ \node at (3.45,2.6) {\scriptsize $\cdots$};
+ \node[align=center] at (2.8,-0.3) {\small (a) a normalized kernel:\\ \small all histories at the minimum};
+\end{scope}
+\begin{scope}[shift={(7.4,0)}]
+ \draw[->] (-0.3,0.7) -- (-0.3,3.7) node[above] {\scriptsize free energy};
+ \draw[dashed,gray] (-0.3,2.6) -- (5.9,2.6);
+ \draw[->,thick] (0.15,2.5) -- (0.15,1.15);
+ \fill (0.4,1.0) circle (2.5pt); \node[right] at (0.45,1.0) {\scriptsize $\lambda_\sa$};
+ \fill (1.7,1.8) circle (2.5pt); \node[below] at (1.7,1.65) {\scriptsize $\nu_{n_1}$};
+ \fill (2.8,1.8) circle (2.5pt); \node[below] at (2.8,1.65) {\scriptsize $\nu_{n_2}$};
+ \node at (3.6,1.8) {\scriptsize $\cdots$};
+ \fill (4.3,2.6) circle (2.5pt); \node[above] at (4.3,2.7) {\scriptsize $\lambda_\sbb$};
+ \fill (5.4,2.6) circle (2.5pt); \node[above] at (5.4,2.7) {\scriptsize $\lambda_\dead$};
+ \node[align=center] at (2.8,-0.3) {\small (b) a field $u>0$ on $\sa$: each\\ \small free energy moves by $-u\,\mu(A_\sa)$};
+\end{scope}
+\begin{scope}[shift={(14.8,0)}]
+ \fill[orange!25] (2.2,2.0) -- (1.6,3.7) -- (2.8,3.7) -- cycle;
+ \fill[orange!25] (2.2,2.0) -- (1.6,0.4) -- (2.8,0.4) -- cycle;
+ \draw[thick,blue!60!black] plot[smooth] coordinates {(0,1.5) (1.1,1.85) (2.2,2.0) (3.3,1.8) (4.4,2.1)};
+ \fill (2.2,2.0) circle (2.2pt);
+ \node[right] at (4.4,2.1) {\scriptsize $\cN$};
+ \node at (2.2,3.3) {\scriptsize $\emptyset$};
+ \node at (2.2,0.85) {\scriptsize $\emptyset$};
+ \draw[->] (-0.4,0.5) -- (-0.4,1.3) node[above] {\scriptsize $u$};
+ \node[align=center] at (2.4,-0.3) {\small (c) the readout set near\\ \small a normalized table};
+\end{scope}
+\end{tikzpicture}
+\caption{(a) For a normalized kernel every stationary history has the same free energy, the minimum (Lemma~\ref{lem:history}): the histories $\lambda_\sa,\lambda_\sbb,\lambda_\dead$ that display mostly $\sa$, mostly $\sbb$ and mostly the error symbol, and one history $\nu_n$ for each program $n$ that never halts. (b) A one-site field $u$ on the letter $\sa$ lowers the free energy of each history $\mu$ by $u$ times its density $\mu(A_\sa)$ of $\sa$; every equilibrium must then have nearly as much $\sa$ as $\lambda_\sa$, which leaves no room for the pairs $\sa,\sbb$ of any $\nu_n$ (Theorem~\ref{thm:A}). (c) In the space of interactions, the normalized tables of kernels with error at most $\eps_0$ (curve) carry the undecidable set $\cN$; each of their points is the apex of two open cones, around the directions $u>0$ and $u<0$, on which the readout set is empty.}\label{fig:cones}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.56\textwidth}>{\raggedright\arraybackslash}p{.19\textwidth}>{\raggedright\arraybackslash}p{.17\textwidth}@{}}
+\toprule
+Interaction on $\Z^5$ & Readout set & Source \\
+\midrule
+space-time interaction of any positive-rate kernel within error $\eps_0$ of $S$, among them an open ball of kernels & $\cN$, undecidable & \cite[Theorems~A, B]{dmrobust}, Lemma~\ref{lem:eq-readout} \\
+update errors correlated in space and time, priced through the error field & $\cN$ & Theorem~\ref{thm:D} \\
+a one-site field of either sign on the letter $\sa$, plus any perturbation of oscillation below $|u|/8$ & $\emptyset$ & Theorem~\ref{thm:A} \\
+chemical potentials of the three displays, outside a wedge of width $O(\rho)$ about the ray $v_\sa=v_\sbb\ge v_\dead$ & $\emptyset$ & Theorem~\ref{thm:chem} \\
+a straight line tangent to the normalized tables, at second order & $\emptyset$ & Corollary~\ref{cor:tangent} \\
+one integer energy table with two row spectra, at every inverse temperature of a band except one & $\emptyset$ & Corollary~\ref{cor:temperature} \\
+any open ball of finite-range interactions, with any choice of translation-invariant Gibbs measures & never one undecidable set throughout & Theorem~\ref{thm:B} \\
+an open set of tables on one fixed finite stencil & open & Section~\ref{sec:discussion} \\
+\bottomrule
+\end{tabular}
+\caption{Where the undecidable readout of the material survives. The readout set is the set of programs $n$ for which some ordered translation-invariant Gibbs measure gives probability more than $\frac14$ to the letters $\sa$ at the origin and $\sbb$ at distance $4^n$ (Definition~\ref{def:lang}).}\label{tab:landscape}
+\end{table}
+
+\subsection{Main results}\label{sec:main}
+
+Sections~\ref{sec:spacetime} and~\ref{sec:material} give the definitions in full; we summarize them. We write interactions through their \emph{log weights}: a local function $f$ on $\Sigma^{\Z^D}$, for a finite alphabet $\Sigma$, defines the translation-invariant interaction whose formal Hamiltonian, in units of the temperature, is $-\sum_xf\circ\theta_x$, where $\theta_x$ is the translation by $x$. Its translation-invariant Gibbs measures are the translation-invariant measures that minimize the free energy $-h(\mu)-\mu(f)$, with $h$ the entropy per site; we call them its equilibria. A PCA $K$ on $\Sigma^{\Z^d}$ with neighbourhood $N$ and positive transition probabilities $K(y\mid\zeta)$, $\zeta\in\Sigma^N$, has the space-time log weight $\ell_K(\omega)=\log K(\omega(0)\mid\text{parents of }0)$ on $\Sigma^{\Z^{d+1}}$, where the parents of a site $(v,t)$ are the sites $(v+\delta,t-1)$, $\delta\in N$.
+
+The material of \cite{dmrobust} is recalled in Section~\ref{sec:material}: an alphabet $\Sigma$ with an error symbol $\dead$, the rule $S$ on $\Sigma^{\Z^4}$, a readout map $\pi:\Sigma\to\{\sa,\sbb,\dead\}$, a tolerance $\gamma$, an error bound $\eps_0$ and a number $\rho<\gamma/2\le\frac1{216}$ from Toom's theorem. Let $A_\sa$, $A_\sbb$ and $A_\dead$ be the indicators that the origin of $\Z^5$ displays $\sa$, $\sbb$ and $\dead$, and let $R_n$ be the event that the origin displays $\sa$ and the site $4^n\be_3$ displays $\sbb$. For a log weight $f$ on $\Sigma^{\Z^5}$ we \emph{define} $\Lang(f)$ as the set of $n$ such that some equilibrium of $f$ whose voting planes all have a symbol of density at least $1-\gamma$ gives $R_n$ probability more than $\frac14$. Let $\cN$ be the set of programs that never halt. By \cite{dmrobust} and the history correspondence, $\Lang(\ell_K)=\cN$ for every positive-rate PCA $K$ with error at most $\eps_0$ (Lemma~\ref{lem:eq-readout}).
+
+The central theorem says that an arbitrarily weak field removes every program.
+
+\begin{mainthm}[An arbitrarily weak field erases the undecidable set]\label{thm:A}
+Let $K$ be a positive-rate PCA with error at most $\eps_0$ relative to $S$, let $u\ne0$ and let $r$ be a local function on $\Sigma^{\Z^5}$ with $\osc r<|u|/8$. Every translation-invariant Gibbs measure $\mu$ of $\ell_K+uA_\sa+r$ satisfies
+\[
+ \mu(R_n)\le\rho+\frac{\osc r}{|u|}<\frac3{16}\qquad\text{for every }n\ge0 .
+\]
+So $\Lang(\ell_K+uA_\sa+r)=\emptyset$, while $\Lang(\ell_K)=\cN$. On every finite stencil that contains the stencil of $\ell_K$, every neighbourhood of $\ell_K$ contains a nonempty open set of tables $f$ with $\Lang(f)=\emptyset$.
+\end{mainthm}
+
+Here $\osc r=\sup r-\inf r$. Theorem~\ref{thm:chem} gives the same conclusion for the chemical potentials of the three displays in every direction outside a thin wedge, Corollary~\ref{cor:tangent} along a direction tangent to the normalized tables, and Corollary~\ref{cor:temperature} with the temperature as the field. The next theorem holds for any material. Fix disjoint nonempty sets $P_1,P_2$ of letters, sites $y_n\ne0$ computable from $n$ and a rational $\tau$, and let $F_n$ be the event that the origin carries a letter of $P_1$ and the site $y_n$ a letter of $P_2$.
+
+\begin{mainthm}[No open ball of interactions carries an undecidable readout]\label{thm:B}
+Suppose that on a nonempty open ball of the space of translation-invariant finite-range interactions on $\Sigma^{\Z^D}$, normed by $\|\Phi\|=\sum_{\Lambda\ni0}\|\Phi_\Lambda\|_\infty$, a set $\mathcal S(\Phi)$ of translation-invariant Gibbs measures of each $\Phi$ is chosen so that the set $U=\{n:\mu(F_n)>\tau\text{ for some }\mu\in\mathcal S(\Phi)\}$ is the same for all $\Phi$ in the ball. Then $U$ is decidable.
+\end{mainthm}
+
+The same holds for every other norm on this space (Corollary~\ref{cor:balls}). Such a ball contains interactions of every range, among them the fields conjugate to all the events $F_n$; for an open set of tables on one fixed finite stencil the question is open (Section~\ref{sec:discussion}). For the material, $\mathcal S$ the ordered equilibria and $\tau=\frac14$, the set $U$ is $\Lang$; so no open ball of finite-range interactions on $\Z^5$ has $\Lang=\cN$ throughout. With a gap between the two answers, the same holds for arbitrary cylinder events given by an algorithm (Theorem~\ref{thm:secant}). The third theorem describes the tie on the normalized tables. For a real table $L$ on the parent-child stencil, $L(\zeta,y)$ with $\zeta\in\Sigma^N$ and $y\in\Sigma$, let $\ell_L(\omega)=L(\text{parents of }0,\omega(0))$, let $m_L(\zeta)=\sum_ye^{L(\zeta,y)}$ be its row masses and $K_L(y\mid\zeta)=e^{L(\zeta,y)}/m_L(\zeta)$ its normalized kernel.
+
+\begin{mainthm}[Normalization ties every stationary history]\label{thm:C}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If all row masses of $L$ equal $\bar m$, every stationary history of $K_L$ is an equilibrium of $\ell_L$, and all have the same free energy $-\log\bar m$, the minimum; the same holds up to a product gauge (Theorem~\ref{thm:C-full}\textup{(b)}).
+\item In general, every equilibrium $\mu$ of $\ell_L$ satisfies $\mu(\log m_L)\ge\max_\nu\nu(\log m_L)$ over the stationary histories $\nu$ of $K_L$, with $\log m_L$ read at the parents of the origin: the log row mass selects among the histories.
+\item At a normalized table $\log K$, the pressure along a direction $V$ has one-sided derivatives equal to the largest and smallest mean, over the stationary histories, of the row mean $\bar V(\zeta)=\sum_yK(y\mid\zeta)V(\zeta,y)$.
+\item For an energy table $H$, the row masses of $-\beta H$ do not depend on the parent configuration for all $\beta$ in an open interval if and only if the rows of $H$ have equal spectra, and then they do not depend on it at any $\beta$.
+\end{enumerate}
+\end{mainthm}
+
+The tables of constant row mass form a submanifold of codimension $|\Sigma|^{|N|}-1$ of the space of parent-child tables (Remark~\ref{rem:codim}), whatever the number of stationary histories of their kernels. By~(iii), directions tangent to the normalized tables split no histories at first order; by Corollary~\ref{cor:tangent} such a direction can still erase every program at second order, so what protects is the exact tie, not first-order invisibility. Normalization is not the only exact tie. Identify $\Sigma$ with the cyclic group $\Z_q$, $q=|\Sigma|$, and let $E(\omega)(v,t)=\omega(v,t)-S(\omega_{t-1})(v)$ be the error field of a space-time configuration, where $\omega_{t-1}$ is its row at time $t-1$.
+
+\begin{mainthm}[Correlated errors keep the undecidable set]\label{thm:D}
+Let $\varpi$ be a positive probability vector on $\Z_q$, $I\subset\Z^5$ finite and $\upsilon$ a real function on $\Z_q^I$ with $e^{|I|\osc\upsilon}(1-\varpi(0))/\varpi(0)\le\eps_0/(1-\eps_0)$, and let $L(\omega)=\log\varpi(E(\omega)(0))+\upsilon(E(\omega)|_I)$. Then $\Lang(L)=\cN$, and the conclusion of Theorem~\ref{thm:A} holds with $L$ in place of $\ell_K$. For some such $\upsilon$, some equilibrium of $L$ is the stationary history of no PCA.
+\end{mainthm}
+
+\paragraph{Reading guide.} Section~\ref{sec:spacetime} sets up translation-invariant equilibria and proves the history correspondence (a classical fact, with proof), the selection inequality and Theorem~\ref{thm:C}; it uses no property of the material. Section~\ref{sec:material} recalls the material of \cite{dmrobust} and constructs three comparison histories. Section~\ref{sec:cones} proves Theorem~\ref{thm:A}, its form for three chemical potentials, the second-order erasure and the temperature example. Section~\ref{sec:ball} proves Theorem~\ref{thm:B}; it is independent of Sections~\ref{sec:material} and~\ref{sec:cones}. Section~\ref{sec:errors} proves Theorem~\ref{thm:D}. Section~\ref{sec:discussion} places the results among prior work and states the open question on one fixed stencil. A reader who takes \cite{dmrobust} as a black box needs the statements recalled in Section~\ref{sec:material}, and the arguments of \cite[Sections~5 and~6]{dmrobust} for Lemma~\ref{lem:comparison} and Section~\ref{sec:errors}.

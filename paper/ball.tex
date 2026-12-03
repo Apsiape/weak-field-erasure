@@ -1,0 +1,53 @@
+\section{No open ball of interactions carries an undecidable readout}\label{sec:ball}
+
+This section is independent of Sections~\ref{sec:material} and~\ref{sec:cones}. Let $D\ge1$ and $\Sigma$ be arbitrary. A \emph{cylinder event} is a finite union of sets $\{\omega:\omega|_\Lambda=\sigma\}$ with $\Lambda$ finite; a sequence $F_0,F_1,\ldots$ of cylinder events is \emph{given by an algorithm} if a list of the defining patterns of $F_n$ is computable from $n$. The indicator $\one_{F_n}$ is a local function, the log weight of the field conjugate to $F_n$. Throughout, $\Gamma$ is a set of local functions and, for each $f\in\Gamma$, $\mathcal S(f)\subset\Eq(f)$ is an arbitrary set of equilibria, which may differ from table to table: all translation-invariant Gibbs measures, a class defined by an order condition as in Definition~\ref{def:lang}, or any other choice. For a local $f_0$ and an event $F$ we write $\phi_F(s)=P(f_0+s\one_F)$, a convex function of $s$ by \eqref{eq:vp}. If $\mu\in\Eq(f_0+s\one_F)$, then for every $s'$
+\begin{equation}\label{eq:subgradient}
+ \phi_F(s')\ge h(\mu)+\mu(f_0)+s'\mu(F)=\phi_F(s)+(s'-s)\mu(F),
+\end{equation}
+so the left and right derivatives satisfy $\phi_F'(s^-)\le\mu(F)\le\phi_F'(s^+)$.
+
+\subsection{Readouts with a gap}
+
+\begin{theorem}\label{thm:secant}
+Let $F_0,F_1,\ldots$ be cylinder events given by an algorithm, $\alpha>\beta$ rational and $U\subset\N$. Suppose that, for every $f\in\Gamma$ and every $n$: if $n\in U$, then $\sup\{\mu(F_n):\mu\in\mathcal S(f)\}\ge\alpha$; if $n\notin U$, then $\mu(F_n)\le\beta$ for every $\mu\in\mathcal S(f)$. Suppose also that $\Gamma$ contains a local function $f_0$ with computable values and the functions $f_0-s_n\one_{F_n}$, $n\ge0$, for a computable sequence of positive rationals $s_n$. Then $U$ is decidable.
+\end{theorem}
+
+\begin{proof}
+If $U=\emptyset$ there is nothing to prove; otherwise every $\mathcal S(f)$ is nonempty. Fix $n$, write $\phi=\phi_{F_n}$ and $Q_n=(\phi(0)-\phi(-s_n))/s_n$. If $n\in U$, \eqref{eq:subgradient} with $s=-s_n$, $s'=0$ and $\mu\in\mathcal S(f_0-s_n\one_{F_n})$ with $\mu(F_n)$ arbitrarily close to $\alpha$ or larger gives $Q_n\ge\alpha$. If $n\notin U$, \eqref{eq:subgradient} with $s=0$, $s'=-s_n$ and any $\mu\in\mathcal S(f_0)$ gives $Q_n\le\mu(F_n)\le\beta$. By Lemma~\ref{lem:finite}, $Q_n$ can be computed within $(\alpha-\beta)/3$, uniformly in $n$, and comparing the approximation with $(\alpha+\beta)/2$ decides whether $n\in U$.
+\end{proof}
+
+\subsection{Threshold readouts of pairs, without a gap}
+
+Let $P_1,P_2\subset\Sigma$ be nonempty and disjoint, and for $y\ne0$ let $F^y$ be the event that $\omega(0)\in P_1$ and $\omega(y)\in P_2$.
+
+\begin{lemma}[Strict convexity]\label{lem:strict}
+For every local $f_0$ and $y\ne0$, the function $s\mapsto P(f_0+s\one_{F^y})$ is strictly convex.
+\end{lemma}
+
+\begin{proof}
+Suppose $\phi=\phi_{F^y}$ is affine on $[s_1,s_2]$, $s_1<s_2$, and let $\mu\in\Eq(f_0+s_m\one_{F^y})$ with $s_m=(s_1+s_2)/2$. The slope of $\phi$ on the interval is $\mu(F^y)$ by \eqref{eq:subgradient}, so equality holds in \eqref{eq:subgradient} at $s'=s_1,s_2$, and $\mu$ is an equilibrium, hence a Gibbs measure, of both $f_0+s_1\one_{F^y}$ and $f_0+s_2\one_{F^y}$. Let $a\in P_1$ and $c\notin P_1$; such $c$ exists because $P_2\ne\emptyset$. Changing the symbol at the origin from $a$ to $c$ changes $\sum_x\one_{F^y}\circ\theta_x$ only through the translates $x=0$ and $x=-y$, by $\one\{\omega(y)\in P_2\}-\one\{c\in P_2,\ \omega(-y)\in P_1\}$, which equals $1$ on the cylinder $C=\{\omega(y)\in P_2,\ \omega(-y)\notin P_1\}$. So on $C$ the conditional odds of $a$ against $c$ at the origin, given the other sites, differ by the factor $e^{s_2-s_1}\ne1$ between the two specifications. A Gibbs measure of a log weight gives every cylinder positive probability, since all its one-site conditional probabilities are bounded below; so $\mu(C)>0$, and $\mu$ cannot satisfy both sets of conditional probabilities.
+\end{proof}
+
+\begin{theorem}[Theorem~\ref{thm:B} in full]\label{thm:B-full}
+Let $y_0,y_1,\ldots\ne0$ be computable from $n$, let $F_n=F^{y_n}$ and let $\tau$ be rational. Suppose that the set
+\[
+ U=\bigl\{n:\ \mu(F_n)>\tau\text{ for some }\mu\in\mathcal S(f)\bigr\}
+\]
+is the same for all $f\in\Gamma$, and that $\Gamma$ contains a local function $f_0$ with computable values and the functions $f_0\pm s_n\one_{F_n}$, $n\ge0$, for some positive reals $s_n$. Then $U$ is decidable.
+\end{theorem}
+
+\begin{proof}
+If $U=\emptyset$ there is nothing to prove; otherwise every $\mathcal S(f)$ is nonempty. Fix $n$ and write $\phi=\phi_{F_n}$, strictly convex by Lemma~\ref{lem:strict}. For a strictly convex function and $s<s'$, $\phi'(s^+)<\phi'(s'^-)$: the slopes of the two halves of $[s,s']$ lie between these derivatives and differ strictly. If $n\in U$, some $\mu\in\mathcal S(f_0-s_n\one_{F_n})$ has $\mu(F_n)>\tau$, so $\phi'(0^-)>\phi'(-s_n^+)\ge\mu(F_n)>\tau$. If $n\notin U$, every $\mu\in\mathcal S(f_0+s_n\one_{F_n})$, a nonempty set, has $\mu(F_n)\le\tau$, so $\phi'(0^+)<\phi'(s_n^-)\le\tau$. Since the backward secants $(\phi(0)-\phi(-s))/s$ increase to $\phi'(0^-)$ and the forward secants $(\phi(s)-\phi(0))/s$ decrease to $\phi'(0^+)$ as $s\downarrow0$, the following search halts: for $k=1,2,\ldots$, compute both secants at $s=2^{-k}$ within $2^{-k}$ by Lemma~\ref{lem:finite}; answer $n\in U$ if the backward secant is certified to exceed $\tau$, and $n\notin U$ if the forward secant is certified to be below $\tau$. A backward secant above $\tau$ gives $\phi'(0^-)>\tau$, a forward secant below $\tau$ gives $\phi'(0^+)<\tau$, and these exclude each other because $\phi'(0^-)\le\phi'(0^+)$; so the answer is correct.
+\end{proof}
+
+The algorithm needs neither the shifts $s_n$ nor a gap; it needs that the readout set is the same at $f_0$ and at one positive and one negative conjugate shift for each $n$.
+
+\begin{corollary}[Open balls]\label{cor:balls}
+The hypotheses on $\Gamma$ in Theorems~\ref{thm:secant} and~\ref{thm:B-full} hold when $\Gamma$ contains the log weights of a nonempty open ball of the space of translation-invariant finite-range interactions with the norm $\|\Phi\|=\sum_{\Lambda\ni0}\|\Phi_\Lambda\|_\infty$, or a nonempty open ball of the space of local functions with the sup norm. In particular Theorem~\ref{thm:B} holds.
+\end{corollary}
+
+\begin{proof}
+An open ball of either space contains a point with finitely many nonzero terms up to translation, each with rational values, and the closed ball of some rational radius $r_0>0$ about it. Let $f_0$ be the log weight of that point, let $\Lambda_n$ be the support of $F_n$, computable from $n$, and $s_n=r_0/|\Lambda_n|$. The interaction with one term $\one_{F_n}\circ\theta_x$ on each translate $x+\Lambda_n$ has norm $|\Lambda_n|$, and its log weight differs from $\one_{F_n}$ by a translation, which changes no pressure, no equilibrium and no mean $\mu(F_n)$; the sup norm of $\one_{F_n}$ is $1$. So, up to such translations, the ball contains $f_0\pm s_n\one_{F_n}$, and the proofs above apply verbatim. Theorem~\ref{thm:B-full} needs only some positive $s_n$, so its hypotheses hold for a nonempty open ball of any norm on the space of translation-invariant finite-range interactions: on the finite-dimensional space of interactions of a fixed range every norm is equivalent to the one above, so the ball contains a point with finitely many terms, up to translation, all with rational values, and it contains that point plus or minus $s$ times the interaction with terms $\one_{F_n}\circ\theta_x$ for all small $s>0$.
+\end{proof}
+
+For the material, take $P_1=\pi^{-1}(\sa)$, $P_2=\pi^{-1}(\sbb)$, $y_n=4^n\be_3$, $\tau=\frac14$ and $\mathcal S(f)=\cA_\gamma(f)$: then $U=\Lang(f)$. So no open ball of finite-range interactions on $\Z^5$ has one and the same readout set $\Lang(f)$ at all its points unless that set is decidable; at every normalized table $\ell_K$ with $\err_S(K)\le\eps_0$ the set is $\cN$ (Lemma~\ref{lem:eq-readout}). The shifts $\pm s_n\one_{F_n}$ couple two sites of one time slice at distance $4^n$: they are not parent-child tables, and for large $n$ they lie outside any fixed finite stencil.

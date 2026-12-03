@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: |-
+  Preprint. Version 1.0.0. Text: CC BY 4.0. Programs: MIT or Apache-2.0.
+title: "An arbitrarily weak field erases a robust undecidable readout: a noisy cellular automaton keeps one undecidable set under every small change of its noise, but not under small changes of its space-time interaction; in our examples an exact tie of free energies, obtained without any symmetry, protects it"
+version: 1.0.0
+date-released: '2026-12-03'
+license: CC-BY-4.0
+authors:
+  - family-names: Douglas
+    given-names: Seth
+    orcid: https://orcid.org/0009-0007-4708-3252
+  - family-names: Mghirbi
+    given-names: Nidhal
+    orcid: https://orcid.org/0009-0005-6534-1118
+keywords: ["undecidability", "halting problem", "probabilistic cellular automata", "space-time Gibbs measures", "equilibrium states", "variational principle", "free energy", "phase coexistence", "external field", "fine-tuning", "robustness", "Toom's model"]
+abstract: "Can an undecidable property of noisy matter survive every small change of its interactions? A noisy cellular automaton on Z^4 that we constructed earlier keeps one undecidable set, the programs that never halt, at every transition kernel of an open ball: the probability of seeing the symbols a and b at distance 4^n along one axis exceeds 1/4 in some ordered stationary state, one in which a single symbol dominates every voting plane, exactly when program n never halts. Its stationary histories are the translation-invariant Gibbs measures of a space-time interaction on Z^5. We show that in the space of interactions this undecidability is not robust. An arbitrarily weak one-site field of either sign, together with any finite-range perturbation small compared with it, makes this probability at most 3/16 for every program in every translation-invariant Gibbs measure. For any material, no open ball of finite-range interactions, which contains interactions of every range, carries one undecidable set read off from thresholds of the probabilities of two letter sets at two sites, whichever translation-invariant Gibbs measures are used; for one fixed finite stencil the question is open. On the two families where we show that the set survives, an exact tie of free energies protects it: normalized transition probabilities give every stationary history the same free energy, without using any map between the histories, and interactions that correlate update errors but price each history by its error field tie all histories with the same error law. That a perturbation breaking the tie selects among phases was observed by Lebowitz, Maes and Speer for Toom's model; here one such comparison rejects every program at once. For one integer energy table the undecidable set appears at a single computable temperature, and every program is rejected at all other temperatures of a band."

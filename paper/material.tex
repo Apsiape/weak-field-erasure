@@ -1,0 +1,60 @@
+\section{The material at equilibrium}\label{sec:material}
+
+\subsection{The material}
+
+We use the material of \cite{dmrobust} without change and recall what the proofs below need. Sites of $\Z^4$ are $v=(p;c)$ with $p=(i,j)\in\Z^2$ and $c=(z,w)\in\Z^2$; the \emph{voting plane} of $c$ is $\Z^2\times\{c\}$, and $\be_3$ is the unit vector of the reading axis $z$. Tiling data as in \cite[Corollary~3.2]{dmrobust} give a finite set $B$ of tiles, a square window $W\subset\Z^2$ with at least $9$ sites, a set $X\subset B^{\Z^2}$ of tilings defined by forbidding a finite set of patterns on the translates of $W$, and a map $\pi:B\to\{\sa,\sbb\}$. The alphabet is $\Sigma=B\cup\{\dead\}$ with the \emph{error symbol} $\dead$, and $\pi(\dead)=\dead$; the \emph{display} of a site is the image of its symbol under $\pi$. The rule $S$ on $\Sigma^{\Z^4}$ takes, in every voting plane, the majority of each site and its northern and eastern neighbours, and then writes $\dead$ at every site whose window of voted symbols in its $(z,w)$-plane contains $\dead$ or a forbidden pattern, keeping the voted symbol otherwise \cite[Definition~4.1]{dmrobust}. For a PCA $K$ on $\Sigma^{\Z^4}$ its \emph{error} $\err_S(K)$ is the largest probability, over all configurations, that $K$ does not write at the origin the symbol written by $S$ \cite[Definition~4.3]{dmrobust}.
+
+Programs are numbered $0,1,2,\ldots$ in a standard numbering; $\cH$ is the set of programs that halt and $\cN$ the set of programs that never halt, which is infinite and $\Pi^0_1$-complete. The readout language $Y\subset\{\sa,\sbb\}^\Z$ is the set of sequences all of whose words occur in a sequence $s_m$ of alternating runs of length $4^m$ with $m\in\cN$ \cite[Definition~2.1]{dmrobust}; by \cite[Corollary~3.2]{dmrobust}, the displays of every $x\in X$ do not depend on $w$ and read along $z$ a sequence of $Y$, and every $y\in Y$ is read in this way by some $x\in X$.
+
+A measure on $\Sigma^{\Z^4}$ is \emph{plane-ordered} with tolerance $\gamma$ for $K$ if it is stationary for $K$, invariant under all translations, and almost surely every voting plane has a symbol of frequency at least $1-\gamma$ along the squares $\{-L,\ldots,L\}^2$; $\cA_\gamma(K)$ is the set of these measures \cite[Definition~4.4]{dmrobust}. Let $\gamma_*=1/(12|W|)$. Fix $\gamma\in(0,\gamma_*]$ and $\eps_0>0$ with $\rho(\eps_0)<\gamma/2$, with the function $\rho$ of \cite[Lemma~3.4]{dmrobust}, and put
+\[
+ \rho=\rho(\eps_0).
+\]
+Then $\eps_0\le\rho<\gamma/2\le\frac1{24|W|}\le\frac1{216}$, since $\rho(\eps)\ge\eps$ and $|W|\ge9$.
+
+\begin{theorem}[{\cite[Theorems~4.5 and~7.1]{dmrobust}}]\label{thm:robust}
+Let $K$ be a PCA with $\err_S(K)\le\eps_0$, and let $R_n$ be the event that the origin displays $\sa$ and $4^n\be_3$ displays $\sbb$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $n\in\cN$, some $\mu\in\cA_\gamma(K)$ has $\mu(R_n)\ge\frac12-2\rho>\frac38$.
+\item If $n\in\cH$, every $\mu\in\cA_\gamma(K)$ has $\mu(R_n)\le\frac18+2\gamma<\frac3{16}$.
+\end{enumerate}
+The PCA $K$ within distance $\vartheta/(2|\Sigma|)$ of the rule with uniform replacement at rate $\vartheta\le\eps_0$, for the distance $d$ of \cite[Definition~4.3]{dmrobust} (the largest total-variation distance of the one-site laws), form an open ball of positive-rate kernels with $\err_S(K)<\eps_0$.
+\end{theorem}
+
+\subsection{The readout at equilibrium}
+
+The space-time lattice is $\Z^5$, with sites $(v,t)$, $v\in\Z^4$, $t\in\Z$. On $\Sigma^{\Z^5}$ let
+\[
+ A_\sa=\one\{\pi(\omega(0))=\sa\},\qquad A_\sbb=\one\{\pi(\omega(0))=\sbb\},\qquad A_\dead=\one\{\omega(0)=\dead\},
+\]
+so $A_\sa+A_\sbb+A_\dead=1$, and let $R_n$ be the event that $\pi(\omega(0))=\sa$ and $\pi(\omega(4^n\be_3,0))=\sbb$.
+
+\begin{definition}[Readout set]\label{def:lang}
+For a local function $f$ on $\Sigma^{\Z^5}$ let $\cA_\gamma(f)$ be the set of $\mu\in\Eq(f)$ such that, $\mu$-almost surely, for every $t\in\Z$ and $c\in\Z^2$ the plane $\Z^2\times\{c\}\times\{t\}$ has a symbol of frequency at least $1-\gamma$, and let
+\[
+ \Lang(f)=\bigl\{n\ge0:\ \mu(R_n)>\tfrac14\text{ for some }\mu\in\cA_\gamma(f)\bigr\}.
+\]
+\end{definition}
+
+\begin{lemma}[The material at equilibrium]\label{lem:eq-readout}
+Let $K$ be a positive-rate PCA with $\err_S(K)\le\eps_0$. The map sending a stationary measure to its history is a bijection from $\cA_\gamma(K)$ onto $\cA_\gamma(\ell_K)$ that preserves the probability of $R_n$. Hence Theorem~\ref{thm:robust} holds with $\cA_\gamma(\ell_K)$ in place of $\cA_\gamma(K)$, and $\Lang(\ell_K)=\cN$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:history}, $\Eq(\ell_K)=\Stat(K)$, and a stationary history is determined by its law at time $0$, which is a translation-invariant stationary measure. If that law is plane-ordered, the law at every time is the same, so almost surely all planes at all of the countably many times are ordered; the converse is the case $t=0$. The event $R_n$ concerns time $0$.
+\end{proof}
+
+\subsection{Three comparison histories}
+
+\begin{lemma}[Comparison histories]\label{lem:comparison}
+Let $K$ be a PCA with $\err_S(K)\le\eps_0$. There are stationary histories $\lambda_\sa,\lambda_\sbb,\lambda_\dead\in\Stat(K)$ with
+\[
+ \lambda_\sa(A_\sa)\ge1-\rho,\qquad\lambda_\sbb(A_\sbb)\ge1-\rho,\qquad\lambda_\dead(A_\dead)\ge1-\rho.
+\]
+\end{lemma}
+
+\begin{proof}
+The constant sequence $\sa^\Z$ belongs to $Y$: its words are the words $\sa^k$, and $\sa^k$ occurs in $s_m$ whenever $4^m\ge k$, which holds for some $m\in\cN$ because $\cN$ is infinite. So some $x_\sa\in X$ displays $\sa$ at every site. The proof of \cite[Proposition~6.1]{dmrobust}, run from the plane-constant lift $\hat x_\sa$ of $x_\sa$, builds a stationary invariant measure $\nu$ as a weak limit of averages over times and transverse translations of the laws of the chain started at $\hat x_\sa$, and shows there that each site of the chain differs from $\hat x_\sa$ with probability at most $\rho$ at every time. Since every site of $\hat x_\sa$ displays $\sa$, the event that the origin does not display $\sa$ has probability at most $\rho$ under each average, and so under $\nu$, an event of one site. Let $\lambda_\sa$ be the history of $\nu$. The same argument with the constant sequence $\sbb^\Z$ gives $\lambda_\sbb$.
+
+For $\lambda_\dead$ let $\eta^\dead$ be the configuration with $\dead$ at every site. Three equal inputs vote for their common symbol, and the check writes $\dead$ at a site whose window contains $\dead$ \cite[Lemma~4.2(a)]{dmrobust}, so $S(\eta^\dead)=\eta^\dead$. The domination lemma \cite[Lemma~6.2]{dmrobust} holds with $\eta^\dead$ in place of $\hat x$, with the same proof: if $v$ is not a fault candidate at time $t+1$ and the error envelope vanishes at $v$, then in each plane read by the check at $v$ at most one input of each vote differs from $\dead$, so each vote returns $\dead$ and the check writes $\dead$. The stationary envelope and the averaging of \cite[Section~6]{dmrobust} then give a stationary invariant measure under which the origin carries $\dead$ with probability at least $1-\rho$; its history is $\lambda_\dead$. The steps of \cite[Lemma~6.3]{dmrobust} that give stationarity and invariance of the limit do not use the tiling.
+\end{proof}

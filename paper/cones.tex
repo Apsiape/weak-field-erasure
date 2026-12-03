@@ -1,0 +1,72 @@
+\section{An arbitrarily weak field erases the undecidable set}\label{sec:cones}
+
+For $\mathbf v=(v_\sa,v_\sbb,v_\dead)\in\R^3$ write $\mathbf v\cdot\pi=v_\sa A_\sa+v_\sbb A_\sbb+v_\dead A_\dead$, the log weight of chemical potentials for the three displays at the origin, and
+\[
+ \overline v=\max(v_\sa,v_\sbb,v_\dead),\qquad \underline v=\min(v_\sa,v_\sbb,v_\dead),\qquad \chi(\mathbf v)=2\overline v-v_\sa-v_\sbb\ \ge0 .
+\]
+The coefficient $\chi(\mathbf v)$ vanishes exactly on the closed ray $v_\sa=v_\sbb\ge v_\dead$ (modulo constants), where the two letters of the readout are favoured equally and at least as much as the error symbol.
+
+\begin{theorem}[Chemical potentials of the displays]\label{thm:chem}
+Let $f$ be a local function on $\Sigma^{\Z^5}$ that has equilibria $\lambda_\sa,\lambda_\sbb,\lambda_\dead$ with $\lambda_\sa(A_\sa)\ge1-\rho$, $\lambda_\sbb(A_\sbb)\ge1-\rho$ and $\lambda_\dead(A_\dead)\ge1-\rho$. For every $\mathbf v\in\R^3$, every local $r$, every $\mu\in\Eq(f+\mathbf v\cdot\pi+r)$ and every $n\ge0$,
+\[
+ \chi(\mathbf v)\,\mu(R_n)\ \le\ \rho\,(\overline v-\underline v)+\osc r .
+\]
+\end{theorem}
+
+\begin{proof}
+Let $\star\in\{\sa,\sbb,\dead\}$ satisfy $v_\star=\overline v$, and let $\lambda=\lambda_\star$. Since $\mathbf v\cdot\pi=\overline v$ where the origin displays $\star$ and $\mathbf v\cdot\pi\ge\underline v$ everywhere, $\lambda(\mathbf v\cdot\pi)\ge(1-\rho)\overline v+\rho\underline v$. Lemma~\ref{lem:selection}, with the perturbation $\mathbf v\cdot\pi+r$, gives
+\[
+ \mu(\mathbf v\cdot\pi)+\sup r\ \ge\ \mu(\mathbf v\cdot\pi+r)\ \ge\ \lambda(\mathbf v\cdot\pi+r)\ \ge\ \overline v-\rho(\overline v-\underline v)+\inf r .
+\]
+Since $A_\sa+A_\sbb+A_\dead=1$,
+\[
+ \mathbf v\cdot\pi=\overline v-(\overline v-v_\sa)A_\sa-(\overline v-v_\sbb)A_\sbb-(\overline v-v_\dead)A_\dead\le\overline v-(\overline v-v_\sa)A_\sa-(\overline v-v_\sbb)A_\sbb,
+\]
+so $(\overline v-v_\sa)\mu(A_\sa)+(\overline v-v_\sbb)\mu(A_\sbb)\le\rho(\overline v-\underline v)+\osc r$. The event $R_n$ requires the display $\sa$ at the origin and $\sbb$ at $4^n\be_3$, so by translation invariance $\mu(R_n)\le\mu(A_\sa)$ and $\mu(R_n)\le\mu(A_\sbb)$. Both coefficients are nonnegative, and their sum is $\chi(\mathbf v)$.
+\end{proof}
+
+For $f=\ell_K$ the hypothesis holds by Lemma~\ref{lem:comparison}. Since $\rho<\frac1{216}$, the conclusion $\mu(R_n)<\frac3{16}$ for all $n$ and all $\mu\in\Eq(\ell_K+\mathbf v\cdot\pi+r)$ holds whenever $\chi(\mathbf v)>\frac{16}3(\rho(\overline v-\underline v)+\osc r)$: at $r=0$ this is every direction outside a wedge of angular width $O(\rho)$ about the ray $\chi(\mathbf v)=0$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+Take $\mathbf v=(u,0,0)$ in Theorem~\ref{thm:chem}, with $f=\ell_K$ and the histories of Lemma~\ref{lem:comparison}. If $u>0$, then $\overline v=\overline v-\underline v=\chi(\mathbf v)=u$; if $u<0$, then $\overline v=0$ and $\overline v-\underline v=\chi(\mathbf v)=|u|$. In both cases $\mu(R_n)\le\rho+\osc r/|u|<\frac1{216}+\frac18<\frac3{16}$ for every $\mu\in\Eq(\ell_K+uA_\sa+r)$, which are the translation-invariant Gibbs measures, so $\Lang(\ell_K+uA_\sa+r)=\emptyset$; and $\Lang(\ell_K)=\cN$ by Lemma~\ref{lem:eq-readout}.
+
+For the last statement let $\Lambda\subset\Z^5$ be finite and contain the origin and its parents, and let $\mathcal V_\Lambda$ be the space of tables on $\Sigma^\Lambda$, each a local function on $\Sigma^{\Z^5}$, with the sup norm. The set $\mathcal C=\bigcup_{u\ne0}\{f\in\mathcal V_\Lambda:\|f-\ell_K-uA_\sa\|_\infty<|u|/16\}$ is open. Every $f\in\mathcal C$ has the form $\ell_K+uA_\sa+r$ with $\osc r\le2\|r\|_\infty<|u|/8$, so $\Lang(f)=\emptyset$; and $\ell_K+uA_\sa\in\mathcal C$ tends to $\ell_K$ as $u\to0$.
+\end{proof}
+
+With a positive field, $u>0$, every equilibrium has $\mu(A_\sa)\ge1-\rho-\osc r/u$, so the letter $\sbb$ is too rare to complete any readout pair; with a negative field the letter $\sa$ is too rare. A positive chemical potential $s$ for the error symbol, $\mathbf v=(0,0,s)$, gives $\chi(\mathbf v)=2s$ and the sharper bound $\mu(R_n)\le(\rho+\osc r/s)/2$. In every case the bound holds for every translation-invariant Gibbs measure of the perturbed interaction, plane-ordered or not, and uniformly in $n$; it rests on the comparison with a single stationary history. At $r=0$ the pressure $u\mapsto P(\ell_K+uA_\sa)$ has right and left derivatives at least $1-\rho$ and at most $\rho$ at $u=0$, by Theorem~\ref{thm:C-full}(c) and Lemma~\ref{lem:comparison}: a kink of size at least $1-2\rho$ in the response to the field.
+
+\subsection{Tangent directions erase at second order}
+
+By Theorem~\ref{thm:C-full}(c), a direction $V$ with row means $\bar V\equiv0$, tangent to the normalized tables, splits no stationary histories at first order. It can still erase every program.
+
+\begin{corollary}[Second-order erasure]\label{cor:tangent}
+Let $K$ be a positive-rate PCA with $\err_S(K)<\eps_0$ whose neighbourhood $N$ contains $0$, fix $y_*\in\Sigma$, put $k_\zeta=K(y_*\mid\zeta)$ and
+\[
+ V(\zeta,y)=\one\{\pi(\zeta(0))=\sa\}\,\frac{\one\{y=y_*\}-k_\zeta}{\sqrt{k_\zeta(1-k_\zeta)}} .
+\]
+Then $\bar V\equiv0$, so $s\mapsto P(\ell_{\log K+sV})$ is differentiable at $s=0$ with derivative $0$; and there is $s_0>0$ such that for $0<|s|<s_0$ every translation-invariant Gibbs measure $\mu$ of $\ell_{\log K+sV}$ has $\mu(R_n)<\frac3{16}$ for every $n$, so $\Lang(\ell_{\log K+sV})=\emptyset$.
+\end{corollary}
+
+\begin{proof}
+Each row of $V$ has mean $0$ and variance $\one\{\pi(\zeta(0))=\sa\}$ under $K(\cdot\mid\zeta)$. The log row mass $g_s(\zeta)=\log\sum_yK(y\mid\zeta)e^{sV(\zeta,y)}$ of $\log K+sV$ is the cumulant generating function of $V(\zeta,\cdot)$, so $g_0=0$, $\partial_sg_s|_{s=0}=0$, $\partial^2_sg_s|_{s=0}=\one\{\pi(\zeta(0))=\sa\}$, and its third derivative, a third cumulant of a variable with values in an interval of length $2\|V\|_\infty$, is bounded by $8\|V\|_\infty^3$. Hence $g_s=\frac{s^2}2\one\{\pi(\zeta(0))=\sa\}+r'_s$ with $\|r'_s\|_\infty\le2\|V\|_\infty^3|s|^3$. By Theorem~\ref{thm:C-full}(a), $\ell_{\log K+sV}=\ell_{K_s}+\frac{s^2}2A_\sa\circ\theta_{(0,-1)}+r'_s\circ p_0$ with $K_s(y\mid\zeta)=K(y\mid\zeta)e^{sV(\zeta,y)-g_s(\zeta)}$, and $\Eq(\ell_{\log K+sV})=\Eq(\ell_{K_s}+\frac{s^2}2A_\sa+r'_s\circ p_0)$, because $A_\sa\circ\theta_{(0,-1)}-A_\sa$ is a difference of translates. As $s\to0$, $K_s\to K$ entrywise, so for small $s$ the kernel $K_s$ is positive-rate with $\err_S(K_s)\le\eps_0$, and $\osc(r'_s\circ p_0)\le4\|V\|_\infty^3|s|^3<s^2/16$. Theorem~\ref{thm:A} with $u=s^2/2$ applies. The derivative statement is Theorem~\ref{thm:C-full}(c).
+\end{proof}
+
+So tangency to the normalized tables does not protect: what protects is the exact tie, which the straight line $\log K+sV$ breaks at second order while the normalized path $\log K_s$ keeps it.
+
+\subsection{Temperature as the field}
+
+Tables whose rows have equal spectra stay normalized up to a constant along the whole temperature axis (Theorem~\ref{thm:C-full}(d)); this is the chart of tables on which the alternative of our earlier paper persists, under the construction hypotheses of its Theorem~A \cite[Theorem~A(iii)]{dmnoise}. Two row spectra whose masses agree at a single temperature turn the temperature into a field. Let $N$ be the neighbourhood read by $S$ at the origin, and let $\varphi_{\mathrm g}=(1+\sqrt5)/2$ be the golden ratio.
+
+\begin{corollary}[Temperature as the field]\label{cor:temperature}
+There are a parent-child table $H$ on $\Sigma^N\times\Sigma$ with integer entries and $\beta_{\min}\in(0,\log\varphi_{\mathrm g})$ such that $\Lang(-\beta H)=\cN$ at $\beta=\log\varphi_{\mathrm g}$, while for every other $\beta\ge\beta_{\min}$ every translation-invariant Gibbs measure $\mu$ of $-\beta H$ has $\mu(R_n)\le\rho$ for every $n$, so $\Lang(-\beta H)=\emptyset$.
+\end{corollary}
+
+\begin{proof}
+Let $q=|\Sigma|\ge3$; $\Sigma$ contains $\dead$ and tiles displaying $\sa$ and $\sbb$. Fix an integer $k\ge1$, to be chosen. For a parent configuration $\zeta$ let $H(\zeta,S(\zeta))=0$, where $S(\zeta)$ is the symbol written by $S$. If the central parent $\zeta(0)$ does not display $\sa$, let $H(\zeta,y)=k+2$ for all $y\ne S(\zeta)$. If it displays $\sa$, give two symbols $y\ne S(\zeta)$, chosen by a fixed order of $\Sigma$, the values $k+1$ and $k+4$, and the others $k+2$. With $x=e^{-\beta}$ the row masses of $-\beta H$ are $Z_\circ$ on the first kind of row and $Z_\sa$ on the second, where
+\[
+ Z_\circ=1+(q-1)x^{k+2},\qquad Z_\sa=Z_\circ+x^{k+1}+x^{k+4}-2x^{k+2}=Z_\circ+x^{k+1}(1-x)(1-x-x^2).
+\]
+They are equal exactly at $x\in\{1/\varphi_{\mathrm g},1\}$, that is, for $\beta>0$, exactly at $\beta=\log\varphi_{\mathrm g}$. By Theorem~\ref{thm:C-full}(a), $-\beta H=\ell_{K_\beta}+\log Z_\circ+u(\beta)\,A_\sa\circ\theta_{(0,-1)}$ with $u(\beta)=\log(Z_\sa/Z_\circ)$, where $K_\beta$ is the normalized kernel; since $A_\sa\circ\theta_{(0,-1)}-A_\sa$ is a difference of translates, $\Eq(-\beta H)=\Eq(\ell_{K_\beta}+u(\beta)A_\sa)$. A row of mass $Z$ gives the symbol of $S$ probability $1/Z\ge1-(Z-1)$, and $Z-1\le(q-1)x^{k+1}$ for both kinds of row. Choose $\beta_{\min}\in(0,\log\varphi_{\mathrm g})$ and then $k$ with $(q-1)e^{-\beta_{\min}(k+1)}\le\eps_0$. For $\beta\ge\beta_{\min}$, $K_\beta$ is then a positive-rate PCA with $\err_S(K_\beta)\le\eps_0$. At $\beta=\log\varphi_{\mathrm g}$, $u=0$ and $\Lang(-\beta H)=\Lang(\ell_{K_\beta})=\cN$ by Lemma~\ref{lem:eq-readout}. At every other $\beta\ge\beta_{\min}$, $u(\beta)\ne0$, and Theorem~\ref{thm:chem} with $\mathbf v=(u(\beta),0,0)$ and $r=0$ gives $\mu(R_n)\le\rho<\frac14$.
+\end{proof}
+
+For $\beta>\log\varphi_{\mathrm g}$ the field favours $\sa$, and for $\beta<\log\varphi_{\mathrm g}$ it disfavours $\sa$; on both sides every program is rejected. The location $\log\varphi_{\mathrm g}$ of the switch is computable, although the set of programs accepted there is not.

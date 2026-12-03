@@ -1,0 +1,115 @@
+\section{Equilibria of space-time interactions}\label{sec:spacetime}
+
+This section uses no property of the material. Theorem~\ref{thm:C} is proved at its end.
+
+\subsection{Log weights, pressure and equilibria}
+
+Let $D\ge1$, let $\Sigma$ be a finite alphabet and $\Omega=\Sigma^{\Z^D}$ with the product topology, and let $(\theta_x\omega)(y)=\omega(x+y)$. A function $f:\Omega\to\R$ is \emph{local} if it depends only on the restriction of $\omega$ to a finite set, its support; $\osc f=\sup f-\inf f$. A local function $f$ is the \emph{log weight} of the translation-invariant finite-range interaction with formal Hamiltonian $-\sum_xf\circ\theta_x$ in units of the temperature: its Gibbs specification gives a configuration $\sigma$ on a finite set $\Delta$, with exterior $\omega$, a probability proportional to $\exp\sum_xf(\theta_x(\sigma\omega))$, the sum running over the $x$ for which the support of $f\circ\theta_x$ meets $\Delta$. Every translation-invariant finite-range interaction $\Phi=(\Phi_\Lambda)$, written in the same sign convention, has the log weight $f_\Phi=\sum_{\Lambda:\min\Lambda=0}\Phi_\Lambda$, with the minimum in the lexicographic order, and the same specification; $\|f_\Phi\|_\infty\le\|\Phi\|=\sum_{\Lambda\ni0}\|\Phi_\Lambda\|_\infty$.
+
+Let $\Mt$ be the set of translation-invariant probability measures on $\Omega$, a compact convex set in the weak topology, and $h(\mu)=\lim_m m^{-D}H_\mu(\omega|_{\Lambda_m})$ the entropy per site, with $\Lambda_m=\{0,\ldots,m-1\}^D$ and $H_\mu$ the Shannon entropy; $h$ is affine and upper semicontinuous \cite[Chapter~15]{georgii}. The \emph{pressure} of $f$ is
+\[
+ P(f)=\lim_{m\to\infty}m^{-D}\log Z_m(f),\qquad Z_m(f)=\sum_{\sigma\in\Sigma^{\Lambda_m}}\exp\sum_{x\in\Lambda_m:\ x+\Lambda_r\subset\Lambda_m}f(\theta_x\sigma),
+\]
+when the support of $f$ lies in $\Lambda_r$; translating $f$ changes neither $P(f)$ nor the means $\mu(f)$, $\mu\in\Mt$, so we may assume this. By the variational principle \cite[Theorem~15.39]{georgii}, \cite{ruelle},
+\begin{equation}\label{eq:vp}
+ P(f)=\max_{\mu\in\Mt}\bigl(h(\mu)+\mu(f)\bigr),
+\end{equation}
+and the maximizers are exactly the translation-invariant Gibbs measures of $f$. We call them the \emph{equilibria} of $f$ and write $\Eq(f)$; it is a nonempty compact convex set. We call $-h(\mu)-\mu(f)$ the \emph{free energy} of $\mu$ (per site, in units of the temperature), so equilibria are the measures of least free energy, and
+\[
+ \Delta_f(\mu)=P(f)-h(\mu)-\mu(f)\ \ge0
+\]
+the \emph{excess free energy} of $\mu$. If $f'-f=b+\sum_i(g_i\circ\theta_{y_i}-g_i)$ with a constant $b$ and local $g_i$, then $\mu(f')=\mu(f)+b$ for all $\mu\in\Mt$, so $P(f')=P(f)+b$ and $\Eq(f')=\Eq(f)$.
+
+\begin{lemma}[Finite volumes]\label{lem:finite}
+If the support of $f$ lies in $\Lambda_r$, then $|P(f)-m^{-D}\log Z_m(f)|\le Dr\|f\|_\infty/m$ for every $m\ge1$. Hence $P(f)$ is computable, uniformly from $r$ and a list of the values of $f$ as computable reals.
+\end{lemma}
+
+\begin{proof}
+Let $k\ge1$ and split $\Lambda_{km}$ into $k^D$ translates of $\Lambda_m$, the blocks. A site $x\in\Lambda_{km}$ lies in one block, and $x+\Lambda_r$ lies in that block unless $x$ is among its last $r-1$ sites in some coordinate; at most $m^D-(m-r+1)^D\le Drm^{D-1}$ sites of a block are of this kind. So for every $\sigma\in\Sigma^{\Lambda_{km}}$ the exponent of $Z_{km}(f)$ differs from the sum of the exponents of the $k^D$ blocks by at most $k^DDrm^{D-1}\|f\|_\infty$, and $|\log Z_{km}(f)-k^D\log Z_m(f)|\le k^DDrm^{D-1}\|f\|_\infty$. With $a_m=m^{-D}\log Z_m(f)$ this reads $|a_{km}-a_m|\le Dr\|f\|_\infty/m$; comparing $a_m$ and $a_{m'}$ with $a_{mm'}$ shows that $(a_m)$ is a Cauchy sequence, and letting $k\to\infty$ gives the bound. Each $Z_m(f)$ is a finite sum of exponentials of finite sums of the values of $f$.
+\end{proof}
+
+\subsection{Noisy dynamics and their histories}
+
+Now let $d\ge1$ and $D=d+1$, and write sites of $\Z^D$ as $x=(v,t)$, $v\in\Z^d$, $t\in\Z$; the \emph{row} $\omega_t\in\Sigma^{\Z^d}$ of $\omega$ is its restriction to time $t$. A PCA on $\Sigma^{\Z^d}$ is given by a finite set $N\subset\Z^d$ and transition probabilities $K(y\mid\zeta)$, $y\in\Sigma$, $\zeta\in\Sigma^N$, with $\sum_yK(y\mid\zeta)=1$: given a row $\eta$, the next row has independent symbols, the symbol at $v$ with law $K(\cdot\mid\eta(v+\cdot)|_N)$, as in \cite[Definition~4.3]{dmrobust}. It is \emph{positive-rate} if all $K(y\mid\zeta)>0$. The \emph{parents} of $x=(v,t)$ are the sites $(v+\delta,t-1)$, $\delta\in N$, and $p_x(\omega)=(\omega(v+\delta,t-1))_{\delta\in N}$ is their configuration. The \emph{space-time log weight} of a positive-rate PCA is
+\[
+ \ell_K(\omega)=\log K\bigl(\omega(0)\bigm| p_0(\omega)\bigr).
+\]
+A \emph{stationary history} of $K$ is the law of $(\eta_t)_{t\in\Z}$, viewed as a configuration of $\Omega$, for a two-sided stationary Markov chain with kernel $K$ whose law at one time is invariant under the translations of $\Z^d$. It lies in $\Mt$. We write $\Stat(K)$ for the set of stationary histories; it is nonempty, by averaging the laws at times $0,\ldots,T-1$ of the chain started from a translation-invariant law and taking a weak limit, since $K$ maps functions of finitely many sites to such functions.
+
+Order $\Z^D$ lexicographically with time first: $(v',t')\prec(v,t)$ if $t'<t$, or $t'=t$ and $v'$ precedes $v$ in the lexicographic order of $\Z^d$. Let $\mathcal F_\prec$ be the $\sigma$-algebra generated by the symbols at the sites $x\prec0$; it contains the rows before time $0$, so $p_0$ is $\mathcal F_\prec$-measurable. For $\mu\in\Mt$ the entropy per site is the conditional entropy of the origin given this past, by the chain rule over $\Lambda_m$ in this order, translation invariance and martingale convergence \cite[Chapter~15]{georgii}:
+\begin{equation}\label{eq:lexentropy}
+ h(\mu)=-\int\log q_\mu(\omega(0))\dd\mu(\omega),
+\end{equation}
+where $q_\mu=\mu(\omega(0)\in\cdot\mid\mathcal F_\prec)$ is a regular conditional law. For two laws $q,k$ on $\Sigma$ with $k>0$, $\KL(q\|k)=\sum_yq(y)\log(q(y)/k(y))$ is their relative entropy.
+
+\begin{lemma}[History correspondence \cite{gklm,lms}]\label{lem:history}
+Let $K$ be a positive-rate PCA. For every $\mu\in\Mt$,
+\[
+ h(\mu)+\mu(\ell_K)=-D_K(\mu),\qquad D_K(\mu)=\int\KL\bigl(q_\mu\bigm\|K(\cdot\mid p_0)\bigr)\dd\mu\ \ge0,
+\]
+and $D_K(\mu)=0$ if and only if $\mu\in\Stat(K)$. Hence $P(\ell_K)=0$ and $\Eq(\ell_K)=\Stat(K)$: every stationary history is an equilibrium, and all have free energy $0$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:lexentropy},
+\[
+ h(\mu)+\mu(\ell_K)=\int\log\frac{K(\omega(0)\mid p_0)}{q_\mu(\omega(0))}\dd\mu,
+\]
+and since $p_0$ is $\mathcal F_\prec$-measurable, integrating first over $\omega(0)$ given $\mathcal F_\prec$ gives $-D_K(\mu)$.
+
+If $\mu\in\Stat(K)$, then given the rows before time $0$ the symbols of row $0$ are independent with laws $K(\cdot\mid p_{(v,0)})$, so the conditional law of $\omega(0)$ given $\mathcal F_\prec$, which adds only symbols of row $0$, is $K(\cdot\mid p_0)$, and $D_K(\mu)=0$. Conversely let $D_K(\mu)=0$. Then $q_\mu=K(\cdot\mid p_0)$ almost surely and, by translation invariance, the conditional law of $\omega(x)$ given the symbols at the sites preceding $x$ is $K(\cdot\mid p_x)$, for every $x$. Let $x_1\prec\cdots\prec x_k$ lie in row $t$, let $\mathcal G$ be generated by the rows before $t$, and $y_1,\ldots,y_k\in\Sigma$. Conditioning first on the sites preceding $x_k$, which include the rows before $t$ and $x_1,\ldots,x_{k-1}$,
+\[
+ \mu\Bigl(\bigcap_{i\le k}\{\omega(x_i)=y_i\}\Bigm|\mathcal G\Bigr)=K(y_k\mid p_{x_k})\,\mu\Bigl(\bigcap_{i<k}\{\omega(x_i)=y_i\}\Bigm|\mathcal G\Bigr),
+\]
+because $K(y_k\mid p_{x_k})$ is $\mathcal G$-measurable; by induction the conditional law of row $t$ given the earlier rows is the product of the laws $K(\cdot\mid p_{(v,t)})$. So the rows form a Markov chain with kernel $K$, stationary and translation invariant because $\mu\in\Mt$, and $\mu\in\Stat(K)$. Finally $P(\ell_K)=\max_\mu(-D_K(\mu))=0$ by \eqref{eq:vp}, and the maximizers are the measures with $D_K(\mu)=0$.
+\end{proof}
+
+The lemma says that the dynamical relative entropy $D_K(\mu)$, a per-site, space-time form of the process-level rate function of Donsker and Varadhan \cite{dv4}, is the excess free energy $\Delta_{\ell_K}(\mu)$. The next inequality is elementary and holds for every log weight; Lemma~\ref{lem:history} gives it its force, by putting all stationary histories into $\Eq(\ell_K)$.
+
+\begin{lemma}[Selection]\label{lem:selection}
+Let $f$ and $w$ be local. For every $\lambda\in\Eq(f)$ and every $\mu\in\Eq(f+w)$,
+\[
+ \mu(w)\ \ge\ \lambda(w)+\Delta_f(\mu).
+\]
+In particular, for a positive-rate PCA $K$, every equilibrium $\mu$ of $\ell_K+w$ satisfies $\mu(w)\ge\max_{\nu\in\Stat(K)}\nu(w)+D_K(\mu)$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:vp}, $P(f+w)\ge h(\lambda)+\lambda(f)+\lambda(w)=P(f)+\lambda(w)$, and $P(f+w)=h(\mu)+\mu(f)+\mu(w)=P(f)-\Delta_f(\mu)+\mu(w)$. The second statement is the first with $f=\ell_K$, by Lemma~\ref{lem:history}; the maximum exists because $\Stat(K)$ is compact and $\nu\mapsto\nu(w)$ is continuous.
+\end{proof}
+
+So a perturbed equilibrium must do at least as well, in the mean of the perturbation, as every stationary history at once, and it pays its dynamical relative entropy on top. The perturbation size does not enter.
+
+\subsection{What normalization does}
+
+Fix a finite $N\subset\Z^d$. A \emph{parent-child table} is a function $L:\Sigma^N\times\Sigma\to\R$; its log weight is $\ell_L(\omega)=L(p_0(\omega),\omega(0))$, its \emph{row masses} are $m_L(\zeta)=\sum_ye^{L(\zeta,y)}$, and its \emph{normalized kernel} is the positive-rate PCA $K_L(y\mid\zeta)=e^{L(\zeta,y)}/m_L(\zeta)$. The table is \emph{normalized} if $m_L\equiv1$, that is $L=\log K_L$. For a function $g$ on $\Sigma^N$ write $g\circ p_0$ for the local function $\omega\mapsto g(p_0(\omega))$.
+
+\begin{theorem}[Theorem~\ref{thm:C} in full]\label{thm:C-full}
+Let $L$ be a parent-child table.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every $\mu\in\Mt$, $h(\mu)+\mu(\ell_L)=\mu(\log m_L\circ p_0)-D_{K_L}(\mu)$. Every $\mu\in\Eq(\ell_L)$ satisfies $\mu(\log m_L\circ p_0)\ge\max_{\nu\in\Stat(K_L)}\nu(\log m_L\circ p_0)+D_{K_L}(\mu)$.
+\item Suppose there are $\varphi:\Sigma\to(0,\infty)$, $\bar m>0$ and $\delta_0\in N$ with $\sum_ye^{L(\zeta,y)}\varphi(y)=\bar m\,\varphi(\zeta(\delta_0))$ for every $\zeta$. Then $K^\varphi(y\mid\zeta)=e^{L(\zeta,y)}\varphi(y)/(\bar m\,\varphi(\zeta(\delta_0)))$ is a positive-rate PCA, $P(\ell_L)=\log\bar m$ and $\Eq(\ell_L)=\Stat(K^\varphi)$. In particular, if all row masses equal $\bar m$, then $\Eq(\ell_L)=\Stat(K_L)$, and every stationary history of $K_L$ has free energy $-\log\bar m$.
+\item Let $L=\log K$ be normalized and $V$ a parent-child table, and put $\bar V(\zeta)=\sum_yK(y\mid\zeta)V(\zeta,y)$. The function $s\mapsto P(\ell_{L+sV})$ is convex, and its right and left derivatives at $s=0$ are $\max_{\nu\in\Stat(K)}\nu(\bar V\circ p_0)$ and $\min_{\nu\in\Stat(K)}\nu(\bar V\circ p_0)$.
+\item Let $H$ be a parent-child table. The row masses of $-\beta H$ are the same for all $\zeta$ at every $\beta$ in a nonempty open interval if and only if the rows $H(\zeta,\cdot)$, $\zeta\in\Sigma^N$, are permutations of one another; then they are the same for all $\zeta$ at every $\beta\in\R$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) $\ell_L=\ell_{K_L}+\log m_L\circ p_0$. Apply Lemma~\ref{lem:history} to $K_L$, and Lemma~\ref{lem:selection} with $f=\ell_{K_L}$ and $w=\log m_L\circ p_0$.
+
+(b) $K^\varphi$ is positive and $\sum_yK^\varphi(y\mid\zeta)=1$. With $g(\omega)=\log\varphi(\omega(0))$,
+\[
+ \ell_L=\ell_{K^\varphi}+\log\bar m+g\circ\theta_{(\delta_0,-1)}-g,
+\]
+since $\log\varphi(\omega(\delta_0,-1))$ is the term $\log\varphi(\zeta(\delta_0))$ at $\zeta=p_0(\omega)$. So $\Eq(\ell_L)=\Eq(\ell_{K^\varphi})$ and $P(\ell_L)=P(\ell_{K^\varphi})+\log\bar m$, and Lemma~\ref{lem:history} gives the claims. If $m_L\equiv\bar m$, take $\varphi\equiv1$; then $K^\varphi=K_L$.
+
+(c) Let $\phi(s)=P(\ell_{L+sV})$; it is a maximum of affine functions of $s$ by \eqref{eq:vp}, hence convex and continuous. For $\nu\in\Stat(K)=\Eq(\ell_L)$, $\phi(s)\ge h(\nu)+\nu(\ell_L)+s\nu(\ell_V)=\phi(0)+s\nu(\ell_V)$, so the right derivative is at least $\max_\nu\nu(\ell_V)$ and the left derivative at most $\min_\nu\nu(\ell_V)$. Conversely let $s_k\downarrow0$ and $\mu_k\in\Eq(\ell_{L+s_kV})$; passing to a subsequence, $\mu_k\to\mu$ weakly and $\mu_k(\ell_V)$ converges. Since $\phi(s_k)=h(\mu_k)+\mu_k(\ell_L)+s_k\mu_k(\ell_V)\le\phi(0)+s_k\mu_k(\ell_V)$, the right derivative is at most $\lim_k\mu_k(\ell_V)=\mu(\ell_V)$. By upper semicontinuity of $h$ and continuity of $\phi$, $h(\mu)+\mu(\ell_L)\ge\limsup_k(\phi(s_k)-s_k\mu_k(\ell_V))=\phi(0)$, so $\mu\in\Eq(\ell_L)=\Stat(K)$; the right derivative is therefore $\max_\nu\nu(\ell_V)$, and the left derivative is $\min_\nu\nu(\ell_V)$ in the same way. Finally, for $\nu\in\Stat(K)$ the conditional law of $\omega(0)$ given $\mathcal F_\prec$ is $K(\cdot\mid p_0)$ (proof of Lemma~\ref{lem:history}), so $\nu(\ell_V)=\nu(\bar V\circ p_0)$.
+
+(d) If the rows are permutations of one another, the row masses $\sum_ye^{-\beta H(\zeta,y)}$ agree for every $\beta$. Conversely, for $\zeta,\zeta'$ let $n_\zeta(\varsigma)$ be the number of $y$ with $H(\zeta,y)=\varsigma$. The function $\beta\mapsto\sum_\varsigma(n_\zeta(\varsigma)-n_{\zeta'}(\varsigma))e^{-\beta\varsigma}$, a finite sum over the values $\varsigma$ of $H$, vanishes on an open interval and is real analytic, so it vanishes on $\R$. If some coefficient were nonzero, the term with the largest $\varsigma$ among them would dominate the sum as $\beta\to-\infty$. So $n_\zeta=n_{\zeta'}$.
+\end{proof}
+
+Part~(b) is a Doob transform; it shows that literal row normalization is not invariant under changes of the log weight that leave the equilibria unchanged. The tie itself, $\Eq(\ell_L)$ equal to the set of stationary histories of one PCA, depends only on the equilibria and is invariant under all such changes, and condition~(b) is one sufficient test for it. For instance, adding $u(\one_{\Sigma_0}(y)-\one_{\Sigma_0}(\zeta(0)))$ to $\log K$, for a set $\Sigma_0\subset\Sigma$ and $0\in N$, changes the row masses but not the equilibria, and the new table satisfies~(b) with $\varphi=e^{-u\one_{\Sigma_0}}$ and $\bar m=1$. Part~(c) says that the pressure is differentiable along $V$ at $\log K$ exactly when all stationary histories give the row mean $\bar V$ the same mean; directions tangent to the normalized tables, $\bar V\equiv0$, and to the tables of constant row mass, $\bar V$ constant, are of this kind, and they split no stationary histories at first order.
+
+\begin{remark}[A fixed codimension]\label{rem:codim}
+The tables of constant row mass, $\{L:m_L(\zeta)=m_L(\zeta')\text{ for all }\zeta,\zeta'\}$, form a real-analytic submanifold of $\R^{\Sigma^N\times\Sigma}$ of codimension $|\Sigma|^{|N|}-1$: the map $L\mapsto(\log m_L(\zeta)-\log m_L(\zeta_0))_{\zeta\ne\zeta_0}$ is a submersion, because $\partial\log m_L(\zeta)/\partial L(\zeta,y)=K_L(y\mid\zeta)>0$ and $\log m_L(\zeta)$ depends only on the row $\zeta$. The codimension does not depend on the number of stationary histories of the kernels. Compare a symmetry: if a permutation of $\Sigma$, applied at every site, leaves the specification of $f$ and of a perturbation invariant, it maps the equilibria of the perturbed interaction onto themselves, so along such perturbations a measure and its image keep equal free energies. Along perturbations within the tables of constant row mass, part~(b) keeps all stationary histories of the new kernel at equal free energy, whether or not any map relates them.
+\end{remark}
