@@ -1,9 +1,10 @@
 An arbitrarily weak field erases a robust undecidable readout
 A noisy cellular automaton keeps one undecidable set under every small change of
 its noise, but not under small changes of its space-time interaction; in our
-examples an exact tie of free energies, obtained without any symmetry, protects it
+examples an exact tie of free energies, obtained without invoking a symmetry
+relating the histories, protects it
 Seth Douglas and Nidhal Mghirbi
-Version 1.0.0, December 2026
+Version 1.0.1, December 2026
 
 Build from this directory with an existing pdfLaTeX installation:
 python build.py

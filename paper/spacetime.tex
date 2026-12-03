@@ -25,7 +25,11 @@ If the support of $f$ lies in $\Lambda_r$, then $|P(f)-m^{-D}\log Z_m(f)|\le Dr\
 \end{lemma}
 
 \begin{proof}
-Let $k\ge1$ and split $\Lambda_{km}$ into $k^D$ translates of $\Lambda_m$, the blocks. A site $x\in\Lambda_{km}$ lies in one block, and $x+\Lambda_r$ lies in that block unless $x$ is among its last $r-1$ sites in some coordinate; at most $m^D-(m-r+1)^D\le Drm^{D-1}$ sites of a block are of this kind. So for every $\sigma\in\Sigma^{\Lambda_{km}}$ the exponent of $Z_{km}(f)$ differs from the sum of the exponents of the $k^D$ blocks by at most $k^DDrm^{D-1}\|f\|_\infty$, and $|\log Z_{km}(f)-k^D\log Z_m(f)|\le k^DDrm^{D-1}\|f\|_\infty$. With $a_m=m^{-D}\log Z_m(f)$ this reads $|a_{km}-a_m|\le Dr\|f\|_\infty/m$; comparing $a_m$ and $a_{m'}$ with $a_{mm'}$ shows that $(a_m)$ is a Cauchy sequence, and letting $k\to\infty$ gives the bound. Each $Z_m(f)$ is a finite sum of exponentials of finite sums of the values of $f$.
+Let $k\ge1$ and split $\Lambda_{km}$ into $k^D$ translates of $\Lambda_m$, the blocks. A site $x\in\Lambda_{km}$ lies in one block, and $x+\Lambda_r$ lies in that block unless $x$ is among its last $r-1$ sites in some coordinate; the number of sites of a block of this kind is
+\[
+ m^D-\bigl(\max\{m-r+1,0\}\bigr)^D\le Drm^{D-1},
+\]
+by the union bound over the coordinate boundary strips for $m\ge r$, and because the left side is $m^D\le rm^{D-1}$ for $m<r$. So for every $\sigma\in\Sigma^{\Lambda_{km}}$ the exponent of $Z_{km}(f)$ differs from the sum of the exponents of the $k^D$ blocks by at most $k^DDrm^{D-1}\|f\|_\infty$, and $|\log Z_{km}(f)-k^D\log Z_m(f)|\le k^DDrm^{D-1}\|f\|_\infty$. With $a_m=m^{-D}\log Z_m(f)$ this reads $|a_{km}-a_m|\le Dr\|f\|_\infty/m$; comparing $a_m$ and $a_{m'}$ with $a_{mm'}$ shows that $(a_m)$ is a Cauchy sequence, and letting $k\to\infty$ gives the bound. Each $Z_m(f)$ is a finite sum of exponentials of finite sums of the values of $f$.
 \end{proof}
 
 \subsection{Noisy dynamics and their histories}

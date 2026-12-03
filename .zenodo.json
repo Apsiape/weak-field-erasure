@@ -1,8 +1,8 @@
 {
-  "title": "An arbitrarily weak field erases a robust undecidable readout: a noisy cellular automaton keeps one undecidable set under every small change of its noise, but not under small changes of its space-time interaction; in our examples an exact tie of free energies, obtained without any symmetry, protects it",
+  "title": "An arbitrarily weak field erases a robust undecidable readout: a noisy cellular automaton keeps one undecidable set under every small change of its noise, but not under small changes of its space-time interaction; in our examples an exact tie of free energies, obtained without invoking a symmetry relating the histories, protects it",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publication_date": "2026-12-03",
   "creators": [
     {
@@ -32,10 +32,15 @@
   "access_right": "open",
   "license": "cc-by-4.0",
   "language": "eng",
-  "notes": "Preprint. Version 1.0.0. Text: CC BY 4.0. Programs: MIT or Apache-2.0.",
+  "notes": "Preprint. Version 1.0.1 corrects the proof of Lemma 2.1 for blocks smaller than the stencil, says in the subtitle that the tie of free energies is obtained without invoking a symmetry relating the histories, and credits the pre-injective factor results of Kari and Taati for Lemma 6.1(a) and (c); the abstract, the statements of all results and their numbering are unchanged. Text: CC BY 4.0. Programs: MIT or Apache-2.0.\nPrevious version: 1.0.0 (10.5281/zenodo.24782029).",
   "related_identifiers": [
     {
-      "identifier": "https://github.com/Apsiape/weak-field-erasure/tree/v1.0.0",
+      "identifier": "10.5281/zenodo.24782029",
+      "relation": "isNewVersionOf",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/Apsiape/weak-field-erasure/tree/v1.0.1",
       "relation": "isSupplementTo",
       "scheme": "url"
     },
