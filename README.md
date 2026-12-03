@@ -2,7 +2,7 @@
 
 ## A noisy cellular automaton keeps one undecidable set under every small change of its noise, but not under small changes of its space-time interaction; in our examples an exact tie of free energies, obtained without invoking a symmetry relating the histories, protects it
 
-Seth Douglas and Nidhal Mghirbi. Preprint, version 1.0.1, December 2026. [Archive DOI](https://doi.org/10.5281/zenodo.24782028) (all versions); version 1.0.0: [10.5281/zenodo.24782029](https://doi.org/10.5281/zenodo.24782029).
+Seth Douglas and Nidhal Mghirbi. Preprint, version 1.0.1, December 2026. [Archive DOI](https://doi.org/10.5281/zenodo.24782028) (all versions); version 1.0.1: [10.5281/zenodo.24793143](https://doi.org/10.5281/zenodo.24793143); version 1.0.0: [10.5281/zenodo.24782029](https://doi.org/10.5281/zenodo.24782029).
 
 ## Abstract
 
@@ -54,6 +54,6 @@ The language models Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Sol and GPT-6.2 A
 
 ## Citation and license
 
-Douglas, Seth, and Nidhal Mghirbi (2026). *An arbitrarily weak field erases a robust undecidable readout: a noisy cellular automaton keeps one undecidable set under every small change of its noise, but not under small changes of its space-time interaction; in our examples an exact tie of free energies, obtained without invoking a symmetry relating the histories, protects it*. Version 1.0.1. Zenodo. [Citation metadata](CITATION.cff)
+Douglas, Seth, and Nidhal Mghirbi (2026). *An arbitrarily weak field erases a robust undecidable readout: a noisy cellular automaton keeps one undecidable set under every small change of its noise, but not under small changes of its space-time interaction; in our examples an exact tie of free energies, obtained without invoking a symmetry relating the histories, protects it*. Version 1.0.1. Zenodo. https://doi.org/10.5281/zenodo.24793143. [Citation metadata](CITATION.cff)
 
 Paper and documentation are licensed under CC BY 4.0; the build script under MIT or Apache-2.0, at your option. [Licensing details](RIGHTS.md)
