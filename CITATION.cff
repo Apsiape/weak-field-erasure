@@ -3,6 +3,7 @@ message: |-
   Preprint. Version 1.0.0. Text: CC BY 4.0. Programs: MIT or Apache-2.0.
 title: "An arbitrarily weak field erases a robust undecidable readout: a noisy cellular automaton keeps one undecidable set under every small change of its noise, but not under small changes of its space-time interaction; in our examples an exact tie of free energies, obtained without any symmetry, protects it"
 version: 1.0.0
+doi: "10.5281/zenodo.24782028"
 date-released: '2026-12-03'
 license: CC-BY-4.0
 authors:
